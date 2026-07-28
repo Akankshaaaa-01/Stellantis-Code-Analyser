@@ -48,11 +48,6 @@ pip install -r requirements.txt
 pytest tests/ -v
 ```
 
-## Demo Tips (Hackathon)
-1. Use a **Python backend repo** for best graph results.
-2. Set `GITHUB_TOKEN` — required for PR file fetch + commenting.
-3. Set `GEMINI_API_KEY` — for AI summaries (works without it via fallback).
-4. Click **Post Comment to GitHub PR** on the report page to wow judges.
 
 ## Architecture
 - **Backend:** FastAPI, Tree-sitter, NetworkX, GitPython, PyGithub, Gemini, SQLite
