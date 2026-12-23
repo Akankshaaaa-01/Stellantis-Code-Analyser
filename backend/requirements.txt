@@ -1,12 +1,12 @@
 fastapi==0.109.2
 uvicorn==0.27.1
-pydantic==2.6.1
+pydantic>=2.9
 tree-sitter==0.22.3
 tree-sitter-python==0.21.0
 networkx==3.2.1
 GitPython==3.1.41
 PyGithub==2.2.0
-google-generativeai==0.3.2
+google-genai>=1.0
 python-dotenv==1.0.1
 SQLAlchemy==2.0.25
 python-multipart==0.0.9

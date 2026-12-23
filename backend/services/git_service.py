@@ -21,6 +21,17 @@ def _github_headers() -> dict:
         headers["Authorization"] = f"token {github_token}"
     return headers
 
+def _save_diff(base_dir: str, diff: str):
+    with open(os.path.join(base_dir, "change.diff"), "w", encoding="utf-8") as f:
+        f.write(diff)
+
+def read_diff(repo_path: str) -> str:
+    path = os.path.join(os.path.dirname(repo_path), "change.diff")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
 def clone_and_get_changes(repo_url: str, pr_number: int, analysis_id: str):
     base_dir = get_work_dir(analysis_id)
     if os.path.exists(base_dir):
@@ -41,6 +52,9 @@ def clone_and_get_changes(repo_url: str, pr_number: int, analysis_id: str):
     files_data = response.json()
     changed_files = [f["filename"] for f in files_data if f["status"] != "removed"]
     
+    _save_diff(base_dir, "\n".join(
+        f"--- {f['filename']}\n{f.get('patch', '')}" for f in files_data))
+
     print(f"Detected changed files: {changed_files}")
     return repo_path, changed_files
 
@@ -69,6 +83,7 @@ def clone_and_get_latest_changes(repo_url: str, analysis_id: str):
             for f in diff_output.splitlines()
             if f.strip() and not f.strip().endswith("/")
         ]
+        _save_diff(base_dir, repo.git.diff("HEAD~1", "HEAD"))
 
     print(f"Detected changed files (latest commit): {changed_files}")
     return repo_path, changed_files

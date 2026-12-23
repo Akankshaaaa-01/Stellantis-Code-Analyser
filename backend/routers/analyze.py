@@ -16,7 +16,8 @@ def _run_analysis_pipeline(repo_path: str, changed_files: list[str]) -> dict:
     affected_data = blast_radius.calculate(graph, changed_files)
     risk_score = risk_service.calculate_risk(graph, changed_files, affected_data)
     team_data = team_impact.analyze(repo_path, affected_data)
-    ai_summary = ai_service.generate_summary(changed_files, affected_data, risk_score)
+    ai_summary = ai_service.generate_summary(
+        changed_files, affected_data, risk_score, git_service.read_diff(repo_path))
     recommended_tests = ai_service.recommend_tests(affected_data)
     impact_graph = graph_service.extract_subgraph(
         graph, affected_data["files"], changed_files

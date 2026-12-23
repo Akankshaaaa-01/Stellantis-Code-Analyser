@@ -49,6 +49,12 @@ pytest tests/ -v
 ```
 
 
+## LLM design
+- Context: diff (capped per file and in total) plus static-analysis facts
+- Output: schema-constrained JSON, validated with Pydantic
+- Safety: the diff is treated as untrusted data; rule-based fallback on failure
+- Evals: `cd backend && python -m evals.run` (needs `GEMINI_API_KEY`)
+
 ## Architecture
 - **Backend:** FastAPI, Tree-sitter, NetworkX, GitPython, PyGithub, Gemini, SQLite
 - **Frontend:** React, TypeScript, TailwindCSS, React Flow
