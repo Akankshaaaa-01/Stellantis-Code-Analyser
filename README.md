@@ -15,7 +15,7 @@ Predicts what a GitHub PR could break using dependency-graph analysis, then uses
 
 **Limitation:** dependency analysis works on Python code only.
 
-![Impact analysis report](docs/screenshot.png)
+
 
 ## Features
 - GitHub PR analysis (clone + changed file detection)
